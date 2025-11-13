@@ -9,6 +9,24 @@
 
 ![渠道管理2](../../assets/guide/create-channel-2.png)
 
+### 重定向指南
+
+用于配置模型名的重定向规则。通常用于将复杂的模型名映射为用户容易理解的简短名称，方便在客户端中使用。
+
+例如，SiliconFlow提供了`deepseek-ai/DeepSeek-V3.1-Terminus`模型，我们只想让用户看到`deepseek-chat`，可以在模型重定向中添加如下配置：
+
+```json
+{
+  "deepseek-chat": "deepseek-ai/DeepSeek-V3.1-Terminus"
+}
+```
+
+这样，用户调用你的New API中的`deepseek-chat`模型时，实际上会被重定向到上游的`deepseek-ai/DeepSeek-V3.1-Terminus`模型。
+
+此时：
+- 你应该：在上方的模型列表中添加`deepseek-chat`
+- 除非有其他理由，否则你不应该在模型列表中添加`deepseek-ai/DeepSeek-V3.1-Terminus`，这会导致用户在支持获取模型列表的客户端中看到复杂的名称
+
 ![渠道管理3](../../assets/guide/create-channel-3.png)
 
 # 参数覆盖设置文档
